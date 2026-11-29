@@ -60,8 +60,8 @@ def test_source_filenames_are_unique() -> None:
     sources = load_sources()
     names = [source["expected_filename"] for source in sources]
     assert len(names) == len(set(names))
-    assert any(source["id"] == "vdem" and source["required"] is False for source in sources)
     assert any(source["id"] == "wgi" and source["required"] is True for source in sources)
+    assert any(source["required"] is False for source in sources)
 
 
 def test_codebook_keys_are_columns() -> None:
@@ -74,11 +74,22 @@ def test_codebook_keys_are_columns() -> None:
 
 def test_required_sources_name_a_file_and_a_url() -> None:
     for source in load_sources():
-        assert source["expected_filename"].endswith(".csv")
+        filename = source["expected_filename"]
+        assert filename is None or filename.endswith((".csv", ".xls", ".xlsx", "/"))
         assert source["url"].startswith("https://")
         assert isinstance(source["required"], bool)
     assert isinstance(missing_raw_sources(), list)
     assert isinstance(missing_cleaned_tables(), list)
+
+
+def test_sources_describe_files_that_exist() -> None:
+    import helpers
+
+    for source in load_sources():
+        filename = source["expected_filename"]
+        if filename is None or not source["required"]:
+            continue
+        assert helpers.raw_path(filename=filename).exists(), filename
 
 
 def test_present_cleaned_tables_match_the_codebook() -> None:

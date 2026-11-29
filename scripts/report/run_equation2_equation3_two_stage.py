@@ -8,9 +8,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_equation1_six_institution_aspects as eq1
 
 
-EXPORT_CSV = (
-    r"C:\0 UST CourseWork\ECON4999B\MacroEconResearch_GPR-FX-Institution"
-    r"\cleaned\exports_three_category.csv"
+EXPORT_CSV = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "cleaned",
+    "exports_three_category.csv",
 )
 OUT_HTML = os.path.join(eq1.OUT_DIR, "equation2_equation3_two_stage.html")
 OUT_CSV = os.path.join(eq1.OUT_DIR, "equation2_equation3_two_stage.csv")

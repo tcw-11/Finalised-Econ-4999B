@@ -105,10 +105,14 @@ These match `output/model1_monthly_emerging_results.csv` exactly, and n = 3,315 
 
 ## 6. Discrepancies worth resolving before presenting
 
-1. **Slides 9, 10, 15, 16 have no backing CSV.** All four cite 14 emerging economies, but no committed result file carries a 14-country sample for those specifications. Either the runs were never saved or they were produced on a branch that was not pushed. Their sample sizes (1,104 country-quarters, 273 country-years, 859, 204) appear in no file in `output/`.
-2. **Slide 14's sample note contradicts its own CSV.** The deck states 2,567 country-months and 14 economies. `capital_flow_volatility_wgi_results.csv` gives n = 2,081 and 10 countries, listing Mexico, Chile, Hungary, Turkey, South Africa, India, Indonesia, the Philippines, Thailand, and South Korea. The coefficients on the slide come from the 10-country run, so the sample line is wrong or describes a run that was never saved.
-3. **Slide 11 comes from a 15-country correlation sample**, not from the 14-economy regression sample. Values match `Correlation_GPR_REER.md` exactly: VA 0.484, PS 0.407, GE 0.260, RQ 0.360, RL 0.381, CC 0.331. Do not cite `country_wgi_gpr_export_correlations.csv` for this slide; it is a different panel.
-4. **Slides 7 and 17 are hand-authored** summary matrices with no data file behind them.
+1. **Slides 10 and 16 still have no backing CSV.** Both cite 14 emerging economies, but no committed result file carries a 14-country annual sample. Sample sizes 273 country-years (slide 10) and 204 (slide 16) appear in no file in `output/`.
+
+### Resolved on 2026-11-29
+
+2. **Slides 9 and 15 are now reproducible.** `scripts/report/run_model2_quarterly.py`, run against `cleaned/data_for_quarter_model.csv`, writes `output/model2_quarterly_results.csv` with **n = 859 country-quarters across 14 economies** — exactly the deck's stated sample for both slides. The earlier note that no CSV reproduced them was correct at the time; the run simply had never been saved.
+3. **Slide 14's sample note contradicts its own CSV.** The deck states 2,567 country-months and 14 economies. `capital_flow_volatility_wgi_results.csv` gives n = 2,081 and 10 countries, listing Mexico, Chile, Hungary, Turkey, South Africa, India, Indonesia, the Philippines, Thailand, and South Korea. The coefficients on the slide come from the 10-country run, so the sample line is wrong or describes a run that was never saved. **Still open.**
+4. **Slide 11 comes from a 15-country correlation sample**, not from the 14-economy regression sample. Values match `Correlation_GPR_REER.md` exactly: VA 0.484, PS 0.407, GE 0.260, RQ 0.360, RL 0.381, CC 0.331. Do not cite `country_wgi_gpr_export_correlations.csv` for this slide; it is a different panel.
+5. **Slides 7 and 17 are hand-authored** summary matrices with no data file behind them.
 
 ## 7. Inputs these scripts still expect
 
@@ -136,3 +140,9 @@ To make the remaining four run here, either re-point their path constants at `cl
 | 2026-11-29 | Confirmed slide 8's quoted values are the `wgi_lag1` row at n = 3,315, 14 countries. |
 | 2026-11-29 | Reran `run_model1_emerging_monthly.py`; coefficients reproduce, bytes differ in the last digit. |
 | 2026-11-29 | Confirmed slide 14's contradiction: deck says 2,567 / 14, CSV says 2,081 / 10. |
+| 2026-11-29 | Moved all 7 analysis scripts from `output/` to `scripts/report/`; `ROOT` now resolves two levels up. Two hardcoded Windows paths replaced. |
+| 2026-11-29 | Added `openpyxl`, `numpy`, `scipy` to `pyproject.toml`; they were imported but undeclared. |
+| 2026-11-29 | Pulled `panel.csv` and `data_for_quarter_model.csv`; 4 of 5 scripts now run. |
+| 2026-11-29 | Ran `run_model2_quarterly.py`: **859 country-quarters, 14 economies** — resolves slides 9 and 15. |
+| 2026-11-29 | Reconciled `config/sources.json` with the 19 real `input/` files. `build.sh data` now passes the input check and stops at the unimplemented cleaning stage. |
+| 2026-11-29 | Pulled the fuller `model1.md` (647 lines) and `Correlation_GPR_REER.md` (278 lines) from `origin/paper`. |
