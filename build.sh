@@ -5,9 +5,9 @@ cd "$(dirname "$0")"
 
 mode="${1:-html}"
 case "${mode}" in
-  html|pdf|data|all) ;;
+  html|pdf|data|all|slides) ;;
   *)
-    echo "Usage: ./build.sh [html|pdf|data|all]" >&2
+    echo "Usage: ./build.sh [html|pdf|data|all|slides]" >&2
     exit 2
     ;;
 esac
@@ -55,9 +55,24 @@ run_render() {
   echo "=== Created ${paper_output} and ${codebook_output} ==="
 }
 
+run_slides() {
+  echo "=== Rendering the presentation ==="
+  export QUARTO_PYTHON
+  QUARTO_PYTHON="$(uv run python -c 'import sys; print(sys.executable)')"
+  quarto render master_presentation.qmd
+  if [[ ! -s master_presentation.html ]]; then
+    echo "Expected output was not created: master_presentation.html" >&2
+    exit 1
+  fi
+  echo "=== Created master_presentation.html ==="
+}
+
 case "${mode}" in
   data)
     run_data
+    ;;
+  slides)
+    run_slides
     ;;
   all)
     run_data
