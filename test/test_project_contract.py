@@ -79,3 +79,18 @@ def test_required_sources_name_a_file_and_a_url() -> None:
         assert isinstance(source["required"], bool)
     assert isinstance(missing_raw_sources(), list)
     assert isinstance(missing_cleaned_tables(), list)
+
+
+def test_present_cleaned_tables_match_the_codebook() -> None:
+    import pandas as pd
+
+    import helpers
+
+    for table in load_codebook():
+        path = helpers.clean_path(filename=table["filename"])
+        if not path.is_file():
+            continue
+        actual = set(pd.read_csv(filepath_or_buffer=path, nrows=0).columns)
+        declared = {column["name"] for column in table["columns"]}
+        assert actual == declared, f"{table['filename']}: {actual ^ declared}"
+        assert len(pd.read_csv(filepath_or_buffer=path, nrows=1)) == 1
