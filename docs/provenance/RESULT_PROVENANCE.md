@@ -9,6 +9,24 @@ Path convention in this repository:
 - `output/` — results, figures, and the scripts that generate them. Gitignored; regenerated locally.
 - `docs/source-of-truth/` — the written specifications and findings. Tracked.
 - `docs/provenance/` — this file.
+- `master_presentation.qmd` (repo root) — the deck itself, imported 2026-11-29 from branch `14-ppt` byte-identical, with `master_presentation.css`. Rendered output is gitignored.
+
+---
+
+## 0. The deck
+
+| File | Origin | Tracked |
+|---|---|---|
+| `master_presentation.qmd` | `14-ppt` | yes |
+| `master_presentation.css` | `14-ppt` | yes |
+| `master_presentation.html` | `14-ppt` | no — rebuilt by `bash build.sh slides` |
+| `master_presentation.pptx` | `14-ppt` | no |
+
+The deck reads only three figures, all in `output/figures/`:
+
+`usd_per_KZT_monthly_pct_change.png`, `usd_per_GEL_monthly_pct_change.png`, `corr_annual_emerging_va.png`
+
+It is self-contained (`embed-resources: true`), so a fresh render needs nothing beyond those three files. All 19 slides render as listed in section 4.
 
 ---
 
@@ -146,3 +164,5 @@ To make the remaining four run here, either re-point their path constants at `cl
 | 2026-11-29 | Ran `run_model2_quarterly.py`: **859 country-quarters, 14 economies** — resolves slides 9 and 15. |
 | 2026-11-29 | Reconciled `config/sources.json` with the 19 real `input/` files. `build.sh data` now passes the input check and stops at the unimplemented cleaning stage. |
 | 2026-11-29 | Pulled the fuller `model1.md` (647 lines) and `Correlation_GPR_REER.md` (278 lines) from `origin/paper`. |
+| 2026-11-29 | Trimmed `output/` to the 15 files this document names. |
+| 2026-11-29 | Imported `master_presentation.qmd` and `.css` from `14-ppt`, byte-identical. All 19 slides verified; `bash build.sh slides` renders it. |

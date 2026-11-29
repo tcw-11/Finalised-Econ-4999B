@@ -45,6 +45,9 @@ paper.html
 paper.pdf
 report/codebook.html
 report/codebook.pdf
+master_presentation.html
+master_presentation.pptx
+master_presentation_files/
 *.aux
 *.log
 *.toc

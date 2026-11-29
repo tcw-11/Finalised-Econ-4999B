@@ -6,7 +6,7 @@ ECON 4999B group project. Hong Kong University of Science and Technology.
 
 **Status.** Working research repository. The locked environment, the codebook, both Quarto render targets, and four of the five estimation scripts run on this machine. The cleaning stage now rebuilds and verifies five primitive tables from `input/` and records why each of the other sixteen is not yet rebuilt.
 
-The proposal this repository implements is `Research_Proposal_Presentation.pdf`. The layout and workflow follow ECON 4999B Lectures 1–5 and the course example [MacroResearchAI/qmd_example](https://github.com/MacroResearchAI/qmd_example). Equations live in [`docs/spec/empirical_strategy.md`](docs/spec/empirical_strategy.md). Parameter choices live in [`config/analysis.json`](config/analysis.json). Where each number in the deck comes from is [`docs/provenance/RESULT_PROVENANCE.md`](docs/provenance/RESULT_PROVENANCE.md).
+The proposal this repository implements is `master_presentation.qmd`, which renders to the deck. The layout and workflow follow ECON 4999B Lectures 1–5 and the course example [MacroResearchAI/qmd_example](https://github.com/MacroResearchAI/qmd_example). Equations live in [`docs/spec/empirical_strategy.md`](docs/spec/empirical_strategy.md). Parameter choices live in [`config/analysis.json`](config/analysis.json). Where each number in the deck comes from is [`docs/provenance/RESULT_PROVENANCE.md`](docs/provenance/RESULT_PROVENANCE.md).
 
 ## What runs, and what does not
 
@@ -15,6 +15,7 @@ The proposal this repository implements is `Research_Proposal_Presentation.pdf`.
 | `uv sync --locked` | Works. 128 packages. |
 | `uv run --extra dev pytest` | Works. 8 contract tests. |
 | `bash build.sh html` / `pdf` | Works. Renders the paper and the codebook from `cleaned/`. |
+| `bash build.sh slides` | Works. Renders the deck from `master_presentation.qmd`; needs three figures in `output/figures/`. |
 | `uv run python scripts/report/run_model1_emerging_monthly.py` | Works. Writes `output/model1_monthly_emerging_results.csv`. |
 | `scripts/report/run_capital_flow_wgi.py` | Works. |
 | `scripts/report/run_capital_flow_volatility_wgi.py` | Works. Needs `econ4999b_literature_review/replication/output/panel.csv`. |
@@ -70,6 +71,8 @@ pyproject.toml            Python dependencies
 uv.lock                   exact environment
 helpers.py                project-relative paths
 paper.qmd                 design paper
+master_presentation.qmd   the deck; renders to self-contained HTML
+master_presentation.css   deck styling
 references.bib
 config/                   parameters, source list, codebook metadata
 docs/spec/                model specification, the source of truth for equations
@@ -114,7 +117,13 @@ PDF:
 bash build.sh pdf
 ```
 
-`html` and `pdf` sync the locked environment and render `paper.qmd` and `report/codebook.qmd`. They do not estimate anything.
+Presentation:
+
+```bash
+bash build.sh slides
+```
+
+`html` and `pdf` sync the locked environment and render `paper.qmd` and `report/codebook.qmd`. `slides` renders `master_presentation.qmd` to a self-contained `master_presentation.html`. None of them estimate anything.
 
 The data pipeline is wired and stops at the cleaning stage, which is not implemented yet. It reports the real `input/` files it expects, and passes that check:
 
