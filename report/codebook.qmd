@@ -91,7 +91,7 @@ for table in tables:
     if not path.is_file():
         sections.append(f"### {table['filename']}\n\nFile not built yet.")
         continue
-    frame = pd.read_csv(filepath_or_buffer=path)
+    frame = pd.read_csv(filepath_or_buffer=path, low_memory=False)
     summary = frame.describe(include="all").transpose().reset_index(names="variable")
     sections.append(
         f"### {table['filename']}\n\n"
