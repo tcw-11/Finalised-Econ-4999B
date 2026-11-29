@@ -34,8 +34,8 @@ output/estimate/*
 output/data_description/*
 !output/data_description/.gitkeep
 
-# Generating scripts are the recipe, not a result. Track them.
-!output/*.py
+# Estimation code lives in scripts/report/. Anything in output/ is a result,
+# including the analysis scripts kept there as a local working set.
 
 # Quarto and LaTeX renders
 .quarto/
