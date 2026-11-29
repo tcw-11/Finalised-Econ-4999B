@@ -1,10 +1,12 @@
 {
-  "notes": "Filenames and columns mirror the tables actually present in cleaned/. Country is stored as a readable name, not an ISO code, because the provider downloads use names. Month and quarter keys are ISO-style strings (YYYY-MM, YYYY-Qn), never dates.",
+  "notes": "Layer 'primitive' tables are rebuilt from input/ by scripts/pipeline/ and live in cleaned/. Layer 'derived' tables are computed from primitives and live in output/, because cleaned/ stores primitive facts only. The 'path' field says where each table lives.",
   "tables": [
     {
       "filename": "country.csv",
       "description": "One row per sample economy. The country dimension that every other table joins on.",
-      "primary_key": ["country"],
+      "primary_key": [
+        "country"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -13,14 +15,23 @@
           "unit": "country name",
           "description": "Country name as it appears in the provider downloads and in every other table."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/country.csv"
     },
     {
       "filename": "wgi.csv",
       "description": "Worldwide Governance Indicators in long format: one row per country, year, and dimension. Dimensions are already on the common -2.5 to 2.5 scale.",
-      "primary_key": ["country", "year", "dimension"],
+      "primary_key": [
+        "country",
+        "year",
+        "dimension"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -47,12 +58,17 @@
           "unit": "WGI score, about -2.5 to 2.5",
           "description": "Point estimate for that dimension. Higher means better perceived institutions."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/wgi.csv"
     },
     {
       "filename": "gpr_index.csv",
       "description": "Caldara and Iacoviello geopolitical risk index, monthly, in long format. Several published variants are kept as separate series.",
-      "primary_key": ["year_month", "series"],
+      "primary_key": [
+        "year_month",
+        "series"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -73,14 +89,22 @@
           "unit": "index, 1985-2019 average = 100",
           "description": "Index level for that month and series."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/gpr_index.csv"
     },
     {
       "filename": "gpr_country.csv",
       "description": "Country-level geopolitical risk exposure, monthly. One series per country instead of one common series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -101,14 +125,22 @@
           "unit": "index units",
           "description": "Country-specific exposure index."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/gpr_country.csv"
     },
     {
       "filename": "capital_flow.csv",
       "description": "Financial-account balance from the IMF balance of payments, quarterly. This is the capital-flow outcome.",
-      "primary_key": ["country", "year_quarter"],
+      "primary_key": [
+        "country",
+        "year_quarter"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -129,14 +161,22 @@
           "unit": "millions of US dollars",
           "description": "Financial-account balance. The sign convention is an open decision."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/capital_flow.csv"
     },
     {
       "filename": "fx_rate.csv",
       "description": "Bilateral exchange rate against the US dollar, monthly, quoted as local currency per dollar.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -157,14 +197,22 @@
           "unit": "local currency per US dollar",
           "description": "End-of-period rate. A rise is a nominal depreciation."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/fx_rate.csv"
     },
     {
       "filename": "inflation.csv",
       "description": "Headline consumer price inflation, monthly, year-on-year percent.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -185,14 +233,22 @@
           "unit": "percent, year on year",
           "description": "Headline inflation rate."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/inflation.csv"
     },
     {
       "filename": "policy_rate.csv",
       "description": "Central-bank policy rate, monthly.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -213,14 +269,23 @@
           "unit": "percent per year",
           "description": "Policy rate in percent."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/policy_rate.csv"
     },
     {
       "filename": "imports.csv",
       "description": "Imports by category, monthly, in nominal US dollars. Categories are kept in a separate column rather than as numbered series.",
-      "primary_key": ["country", "year_month", "category"],
+      "primary_key": [
+        "country",
+        "year_month",
+        "category"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -247,14 +312,22 @@
           "unit": "US dollars",
           "description": "Nominal import value."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/imports.csv"
     },
     {
       "filename": "real_export.csv",
       "description": "Real exports, monthly. Levels only: cycles and trends are separate HP and linear-filter tables.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -275,14 +348,22 @@
           "unit": "real US dollars",
           "description": "Deflated export value."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/real_export.csv"
     },
     {
       "filename": "industrial_production.csv",
       "description": "Industrial production index, annual.",
-      "primary_key": ["country", "year"],
+      "primary_key": [
+        "country",
+        "year"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -303,14 +384,22 @@
           "unit": "index",
           "description": "Industrial production index level."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/industrial_production.csv"
     },
     {
       "filename": "financial_development.csv",
       "description": "Financial development indicator, annual.",
-      "primary_key": ["country", "year"],
+      "primary_key": [
+        "country",
+        "year"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -331,14 +420,22 @@
           "unit": "index",
           "description": "Financial development index, overall."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/financial_development.csv"
     },
     {
       "filename": "debt_gdp.csv",
       "description": "General government gross debt as a share of GDP. The frequency is stored as its own column because the source mixes annual and quarterly rows.",
-      "primary_key": ["country", "period"],
+      "primary_key": [
+        "country",
+        "period"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -371,12 +468,16 @@
           "unit": "text",
           "description": "Provider definition string."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/debt_gdp.csv"
     },
     {
       "filename": "oil_price.csv",
       "description": "World oil price, monthly, one common series.",
-      "primary_key": ["year_month"],
+      "primary_key": [
+        "year_month"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -391,12 +492,16 @@
           "unit": "US dollars per barrel",
           "description": "WTI spot price."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/oil_price.csv"
     },
     {
       "filename": "vix.csv",
       "description": "Global equity volatility, monthly, one common series.",
-      "primary_key": ["year_month"],
+      "primary_key": [
+        "year_month"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -411,12 +516,16 @@
           "unit": "index",
           "description": "VIX level."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/vix.csv"
     },
     {
       "filename": "gepu_current.csv",
       "description": "Global economic policy uncertainty, monthly, one common series.",
-      "primary_key": ["year_month"],
+      "primary_key": [
+        "year_month"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -431,12 +540,16 @@
           "unit": "index",
           "description": "Policy uncertainty index level."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/gepu_current.csv"
     },
     {
       "filename": "cpi_time_dim_3nf.csv",
       "description": "The time dimension for the CPI tables, split out so year and month are stored once.",
-      "primary_key": ["year_month"],
+      "primary_key": [
+        "year_month"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -457,14 +570,21 @@
           "unit": "month number 1-12",
           "description": "Month component."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/cpi_time_dim_3nf.csv"
     },
     {
       "filename": "cpi_country_dim_3nf.csv",
       "description": "The country dimension for the CPI tables: each country's index base and the file it came from.",
-      "primary_key": ["country"],
+      "primary_key": [
+        "country"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -485,15 +605,26 @@
           "unit": "path",
           "description": "Raw file the series was read from."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/cpi_country_dim_3nf.csv"
     },
     {
       "filename": "cpi_values_3nf.csv",
       "description": "CPI index values by country and month, referencing the country and time dimensions.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "cpi_country_dim_3nf.csv"},
-        {"column": "year_month", "references": "cpi_time_dim_3nf.csv"}
+        {
+          "column": "country",
+          "references": "cpi_country_dim_3nf.csv"
+        },
+        {
+          "column": "year_month",
+          "references": "cpi_time_dim_3nf.csv"
+        }
       ],
       "columns": [
         {
@@ -514,14 +645,22 @@
           "unit": "index",
           "description": "Consumer price index level."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/cpi_values_3nf.csv"
     },
     {
       "filename": "CPI-calculated inflation.csv",
       "description": "Year-on-year inflation computed from the CPI index rather than taken from a provider series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -542,12 +681,17 @@
           "unit": "percent, year on year",
           "description": "Inflation implied by the CPI index."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/CPI-calculated inflation.csv"
     },
     {
       "filename": "cpi_inflation_comparison_stats.csv",
       "description": "Summary statistics comparing the calculated and reported inflation series. A derived diagnostic, not a 3NF fact table.",
-      "primary_key": ["scope", "series"],
+      "primary_key": [
+        "scope",
+        "series"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -610,14 +754,22 @@
           "unit": "percent",
           "description": "Sample standard deviation."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/cpi_inflation_comparison_stats.csv"
     },
     {
       "filename": "cpi_inflation_difference_stats.csv",
       "description": "Month-by-month gap between the calculated and reported inflation series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -638,14 +790,22 @@
           "unit": "percentage points",
           "description": "Calculated minus reported inflation."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/cpi_inflation_difference_stats.csv"
     },
     {
       "filename": "oil_import_hp_cycle.csv",
       "description": "Hodrick-Prescott cyclical component of oil imports. A derived series, not a 3NF fact.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -666,14 +826,22 @@
           "unit": "log units",
           "description": "HP cyclical component."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/oil_import_hp_cycle.csv"
     },
     {
       "filename": "oil_import_hp_trend.csv",
       "description": "Hodrick-Prescott trend component of oil imports. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -694,14 +862,22 @@
           "unit": "log units",
           "description": "HP trend component."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/oil_import_hp_trend.csv"
     },
     {
       "filename": "oil_import_linear_cycle.csv",
       "description": "Cyclical component of oil imports from a linear trend. A derived series, kept beside the HP version for comparison.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -722,14 +898,22 @@
           "unit": "log units",
           "description": "Deviation from the linear trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/oil_import_linear_cycle.csv"
     },
     {
       "filename": "oil_import_linear_trend.csv",
       "description": "Linear trend of oil imports in logs. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -750,14 +934,22 @@
           "unit": "log units",
           "description": "Fitted linear trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/oil_import_linear_trend.csv"
     },
     {
       "filename": "real_export_hp_cycle.csv",
       "description": "Hodrick-Prescott cyclical component of real exports. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -778,14 +970,22 @@
           "unit": "log units",
           "description": "HP cyclical component."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_hp_cycle.csv"
     },
     {
       "filename": "real_export_hp_trend.csv",
       "description": "Hodrick-Prescott trend component of real exports. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -806,14 +1006,22 @@
           "unit": "log units",
           "description": "HP trend component."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_hp_trend.csv"
     },
     {
       "filename": "real_export_hp_trend_change.csv",
       "description": "Month-on-month log change of the HP trend in real exports. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -834,14 +1042,22 @@
           "unit": "log points",
           "description": "First difference of the log trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_hp_trend_change.csv"
     },
     {
       "filename": "real_export_linear_cycle.csv",
       "description": "Cyclical component of real exports from a linear trend. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -862,14 +1078,22 @@
           "unit": "log units",
           "description": "Deviation from the linear trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_linear_cycle.csv"
     },
     {
       "filename": "real_export_linear_trend.csv",
       "description": "Linear trend of real exports in logs. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -890,14 +1114,22 @@
           "unit": "log units",
           "description": "Fitted linear trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_linear_trend.csv"
     },
     {
       "filename": "real_export_linear_trend_change.csv",
       "description": "Month-on-month log change of the linear trend in real exports. A derived series.",
-      "primary_key": ["country", "year_month"],
+      "primary_key": [
+        "country",
+        "year_month"
+      ],
       "foreign_keys": [
-        {"column": "country", "references": "country.csv"}
+        {
+          "column": "country",
+          "references": "country.csv"
+        }
       ],
       "columns": [
         {
@@ -918,12 +1150,17 @@
           "unit": "log points",
           "description": "First difference of the log trend."
         }
-      ]
+      ],
+      "layer": "derived",
+      "path": "output/real_export_linear_trend_change.csv"
     },
     {
       "filename": "replication_cleaned/country_month.csv",
       "description": "Wide replication panel rebuilt for the published baseline: one row per country and month, with every control in its own column. Kept separate from the 3NF tables because the replication script reads it as a flat panel.",
-      "primary_key": ["iso", "date"],
+      "primary_key": [
+        "iso",
+        "date"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -1070,12 +1307,16 @@
           "unit": "percent of GDP",
           "description": "Public debt as a share of GDP."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/replication_cleaned/country_month.csv"
     },
     {
       "filename": "replication_cleaned/coverage.csv",
       "description": "Per-variable coverage of the replication panel: how many months are observed, over which span.",
-      "primary_key": ["variable"],
+      "primary_key": [
+        "variable"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -1108,12 +1349,16 @@
           "unit": "YYYY-MM",
           "description": "Last observed month."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/replication_cleaned/coverage.csv"
     },
     {
       "filename": "replication_cleaned/codebook.csv",
       "description": "Variable dictionary for the replication panel, carried over from the published source.",
-      "primary_key": ["variable"],
+      "primary_key": [
+        "variable"
+      ],
       "foreign_keys": [],
       "columns": [
         {
@@ -1146,7 +1391,9 @@
           "unit": "path",
           "description": "Raw file the series was read from."
         }
-      ]
+      ],
+      "layer": "primitive",
+      "path": "cleaned/replication_cleaned/codebook.csv"
     }
   ]
 }

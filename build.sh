@@ -26,7 +26,7 @@ echo "=== Syncing locked Python dependencies ==="
 uv sync --locked
 
 run_data() {
-  echo "=== Checking raw inputs ==="
+  echo "=== Rebuilding 3NF tables from input/ ==="
   uv run python scripts/pipeline/clean_data.py
   echo "=== Estimating ==="
   uv run python scripts/report/estimate_model.py

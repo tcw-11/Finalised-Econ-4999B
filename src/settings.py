@@ -42,7 +42,7 @@ def missing_raw_sources() -> list[dict]:
 def missing_cleaned_tables() -> list[str]:
     missing = []
     for table in load_codebook():
-        path = helpers.clean_path(filename=table["filename"])
+        path = helpers.ROOT / table.get("path", f"cleaned/{table['filename']}")
         if not path.is_file():
             missing.append(table["filename"])
     return missing
