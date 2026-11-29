@@ -31,6 +31,9 @@ output/estimate/*
 output/data_description/*
 !output/data_description/.gitkeep
 
+# Generating scripts are the recipe, not a result. Track them.
+!output/*.py
+
 # Quarto and LaTeX renders
 .quarto/
 **/*_files/
