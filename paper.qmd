@@ -147,6 +147,57 @@ else:
 
 ## Results
 
-No regression has been run. `scripts/report/estimate_model.py` will write one table per model to `output/estimate/`. This section will load those tables. It will not hard-code coefficients.
+Four estimation scripts run from `scripts/report/` and write to `output/`. This section reads those files; it does not hard-code coefficients. If a file is absent the table below says so instead of failing the render.
+
+```{python}
+#| label: tbl-results
+#| tbl-cap: "Estimates reproduced by the repository"
+from pathlib import Path
+import pandas as pd
+from IPython.display import Markdown, display
+
+OUT = Path("output")
+
+reports = [
+    (
+        "Model 1: institution dimension interacted with GPR, monthly emerging sample",
+        "model1_monthly_emerging_results.csv",
+        ["dimension", "term", "coef", "stars", "n", "countries"],
+    ),
+    (
+        "Model 2, quarterly: institution dimension, quarters after 2010",
+        "model2_quarterly_results.csv",
+        ["aspect_label", "term_label", "coef", "stars", "n_obs", "n_country"],
+    ),
+    (
+        "Capital flow on GPR: six WGI dimensions, monthly",
+        "capital_flow_wgi_results.csv",
+        ["dimension_label", "label", "coef", "stars", "n_obs", "n_country"],
+    ),
+]
+
+for title, filename, columns in reports:
+    path = OUT / filename
+    display(Markdown(f"**{title}**"))
+    if not path.exists():
+        display(
+            Markdown(
+                f"`output/{filename}` is absent. Run "
+                f"`scripts/report/{filename.replace('_results.csv', '')}.py` "
+                "to create it."
+            )
+        )
+        continue
+    frame = pd.read_csv(path, low_memory=False)
+    keep = [column for column in columns if column in frame.columns]
+    shown = frame[keep].drop_duplicates()
+    if "coef" in shown.columns:
+        shown = shown.assign(coef=shown["coef"].map(lambda value: f"{value:.6g}"))
+    display(shown.to_markdown(index=False))
+```
+
+The sample sizes in the tables above are the ones the decks cite: Model 2's quarterly run gives 859 country-quarters across 14 economies, which is the figure on slides 9 and 15 of `master_presentation`. Slide 14's note claims 2,567 country-months over 14 economies, but `capital_flow_volatility_wgi_results.csv` records 2,081 over 10. That contradiction is recorded in `docs/provenance/RESULT_PROVENANCE.md` and is not resolved here.
+
+Slide 12's two-stage estimate is not reproduced. `run_equation2_equation3_two_stage.py` requires `cleaned/exports_three_category.csv`, which exists on no branch of the analysis repository.
 
 ## References
