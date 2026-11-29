@@ -1,18 +1,55 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Python environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
-# Other files and folders
-.settings/
+# Secrets and local credentials
+.env
+.env.*
+*.pem
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# OS files
+.DS_Store
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Raw provider files. Track the folder note, not the downloads.
+input/*
+!input/README.md
+!input/.gitkeep
+
+# Regenerated 3NF tables.
+cleaned/*
+!cleaned/README.md
+!cleaned/.gitkeep
+
+# Regenerated estimates and figures. build.sh recreates them.
+output/*
+!output/estimate/
+output/estimate/*
+!output/estimate/.gitkeep
+!output/data_description/
+output/data_description/*
+!output/data_description/.gitkeep
+
+# Quarto and LaTeX renders
+.quarto/
+**/*_files/
+**/*_cache/
+paper.html
+paper.pdf
+report/codebook.html
+report/codebook.pdf
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Disposable scripts
+scripts/temporary/*
+!scripts/temporary/.gitkeep
+
+# Literature PDFs stay local; references.bib is the tracked record.
+docs/literature/*.pdf

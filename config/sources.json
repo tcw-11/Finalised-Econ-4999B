@@ -1,0 +1,94 @@
+{
+  "sources": [
+    {
+      "id": "wgi",
+      "expected_filename": "wgi.csv",
+      "provider": "World Bank, Worldwide Governance Indicators, 2026 update",
+      "url": "https://www.govindicators.org/",
+      "frequency": "annual",
+      "citation_key": "worldbank2026wgi",
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "gpr",
+      "expected_filename": "gpr_monthly.csv",
+      "provider": "Caldara and Iacoviello geopolitical risk index",
+      "url": "https://www.matteoiacoviello.com/gpr.htm",
+      "frequency": "monthly",
+      "citation_key": "caldara2022",
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "financial_account",
+      "expected_filename": "financial_account.csv",
+      "provider": "IMF balance of payments, financial account",
+      "url": "https://data.imf.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "exchange_rate",
+      "expected_filename": "exchange_rate_usd.csv",
+      "provider": "Bilateral exchange rate versus the US dollar. Provider not chosen.",
+      "url": "https://data.imf.org/",
+      "frequency": "monthly",
+      "citation_key": null,
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "national_accounts",
+      "expected_filename": "national_accounts.csv",
+      "provider": "Real GDP, exports, and imports. World Bank WDI or IMF.",
+      "url": "https://data.worldbank.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "capital_openness",
+      "expected_filename": "capital_openness.csv",
+      "provider": "Capital-account openness. The proposal names an IMF-suggested index; the series is not chosen.",
+      "url": "https://www.imf.org/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "us_macro",
+      "expected_filename": "us_macro.csv",
+      "provider": "US interest rate and US real GDP. FRED or IMF. Required for Model 2B.",
+      "url": "https://fred.stlouisfed.org/",
+      "frequency": "annual",
+      "citation_key": "calvo1998",
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "income_classification",
+      "expected_filename": "income_classification.csv",
+      "provider": "World Bank historical income classification",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": true,
+      "download_date": null
+    },
+    {
+      "id": "vdem",
+      "expected_filename": "vdem.csv",
+      "provider": "Varieties of Democracy. Optional check on perception-based WGI.",
+      "url": "https://v-dem.net/",
+      "frequency": "annual",
+      "citation_key": null,
+      "required": false,
+      "download_date": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# 001 — Repository setup
+
+Status: scaffold is in the working tree. No GitHub issue is open, because this repository has no remote yet.
+
+## Problem
+
+The group needs a private research repository before estimation. The proposal fixes the question and three capital-flow regressions. Lectures 1–5 fix version control, the raw/cleaned/output split, Third Normal Form, locked Python dependencies, and a Quarto paper.
+
+## What this setup contains
+
+- `README.md` states the question, the fixed choices, the open choices, and the build commands.
+- `docs/spec/empirical_strategy.md` is the equation source of truth.
+- `config/analysis.json` holds parameters. Unresolved choices are `null`.
+- `config/sources.json` lists provider files to place in `input/`.
+- `config/codebook.json` lists the cleaned tables and their keys.
+- `build.sh html` renders the design paper and the codebook.
+- `build.sh data` stops until raw files exist and the cleaning script is implemented.
+- Tests in `test/test_project_contract.py` check that those files agree.
+
+## Decision recorded
+
+`institution_timing` is the lagged annual WGI score from year \(t-1\). The WGI dimensions, the developing-country rule, and the Model 1 shock window stay open.
+
+## Not done
+
+- Group names and GitHub usernames.
+- Remote repository, `main` ruleset, and the first issue-branch-PR loop.
+- The decisions in `config/analysis.json` whose value is still null. Timing is already set to the year \(t-1\) lag.
+- Downloads, cleaning code, estimation, and figures.
+- Quarto render on this machine. Quarto was not installed when the scaffold was created.
+
+## Next session
+
+Read this file and `docs/spec/empirical_strategy.md`. Do not invent values for null decisions. Do not edit files in `input/`.

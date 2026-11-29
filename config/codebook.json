@@ -1,0 +1,341 @@
+{
+  "tables": [
+    {
+      "filename": "countries.csv",
+      "description": "One row per economy. Attributes that are not year-specific.",
+      "primary_key": ["country_code"],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier used by every other table."
+        },
+        {
+          "name": "country_name",
+          "type": "string",
+          "unit": "text",
+          "description": "Country name from the source crosswalk."
+        }
+      ]
+    },
+    {
+      "filename": "currencies.csv",
+      "description": "One row per currency. The currency name is stored once.",
+      "primary_key": ["currency_code"],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "currency_code",
+          "type": "string",
+          "unit": "ISO 4217",
+          "description": "Currency identifier."
+        },
+        {
+          "name": "currency_name",
+          "type": "string",
+          "unit": "text",
+          "description": "Currency name."
+        }
+      ]
+    },
+    {
+      "filename": "currency_regime.csv",
+      "description": "Currency in use for a country-year. Separated from countries.csv because euro adoption and redenominations change the currency over time.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"},
+        {"column": "currency_code", "references": "currencies.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the currency regime."
+        },
+        {
+          "name": "currency_code",
+          "type": "string",
+          "unit": "ISO 4217",
+          "description": "Currency in use during that year."
+        }
+      ]
+    },
+    {
+      "filename": "income_classification.csv",
+      "description": "World Bank income group by country-year. The developing-country rule is applied later, using the open decision developing_rule.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Classification year."
+        },
+        {
+          "name": "income_group",
+          "type": "string",
+          "unit": "World Bank group label",
+          "description": "Income group as published for that country-year."
+        }
+      ]
+    },
+    {
+      "filename": "wgi.csv",
+      "description": "Six Worldwide Governance Indicators scores. The two or three dimensions used in estimation are chosen later. Lags are not stored here.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "WGI reference year."
+        },
+        {
+          "name": "voice_accountability",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Voice and accountability. Code va."
+        },
+        {
+          "name": "political_stability",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Political stability and absence of violence. Code pv."
+        },
+        {
+          "name": "government_effectiveness",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Government effectiveness. Code ge."
+        },
+        {
+          "name": "regulatory_quality",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Regulatory quality. Code rq."
+        },
+        {
+          "name": "rule_of_law",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Rule of law. Code rl."
+        },
+        {
+          "name": "control_of_corruption",
+          "type": "float",
+          "unit": "WGI score, about -2.5 to 2.5",
+          "description": "Control of corruption. Code cc."
+        }
+      ]
+    },
+    {
+      "filename": "gpr.csv",
+      "description": "Global monthly geopolitical risk index. The same value applies to every country in a given month.",
+      "primary_key": ["year", "month"],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the index."
+        },
+        {
+          "name": "month",
+          "type": "integer",
+          "unit": "month number 1-12",
+          "description": "Month of the index."
+        },
+        {
+          "name": "gpr",
+          "type": "float",
+          "unit": "index, 1985-2019 average = 100",
+          "description": "Caldara and Iacoviello geopolitical risk index."
+        }
+      ]
+    },
+    {
+      "filename": "capital_flows.csv",
+      "description": "Financial-account balance by country-year. This is the outcome of Models 1, 2A, and 2B.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the balance."
+        },
+        {
+          "name": "financial_account_balance",
+          "type": "float",
+          "unit": "source units; sign convention is an open decision",
+          "description": "Financial-account balance."
+        }
+      ]
+    },
+    {
+      "filename": "exchange_rates.csv",
+      "description": "Bilateral exchange rate versus the US dollar. Quote convention is an open decision. Aggregation to the estimation frequency happens in output, not here.",
+      "primary_key": ["country_code", "year", "month"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the rate."
+        },
+        {
+          "name": "month",
+          "type": "integer",
+          "unit": "month number 1-12",
+          "description": "Month of the rate."
+        },
+        {
+          "name": "bilateral_usd",
+          "type": "float",
+          "unit": "quote convention unresolved",
+          "description": "Bilateral exchange rate versus the US dollar."
+        }
+      ]
+    },
+    {
+      "filename": "national_accounts.csv",
+      "description": "Levels of real GDP, exports, and imports. Growth rates and trade openness are derived later.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the accounts."
+        },
+        {
+          "name": "real_gdp",
+          "type": "float",
+          "unit": "source units",
+          "description": "Real GDP level."
+        },
+        {
+          "name": "exports",
+          "type": "float",
+          "unit": "source units",
+          "description": "Exports of goods and services."
+        },
+        {
+          "name": "imports",
+          "type": "float",
+          "unit": "source units",
+          "description": "Imports of goods and services."
+        }
+      ]
+    },
+    {
+      "filename": "capital_openness.csv",
+      "description": "Published capital-account openness index. The index is a source fact, not a ratio computed in this project.",
+      "primary_key": ["country_code", "year"],
+      "foreign_keys": [
+        {"column": "country_code", "references": "countries.csv"}
+      ],
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "string",
+          "unit": "ISO 3166-1 alpha-3",
+          "description": "Country identifier."
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the index."
+        },
+        {
+          "name": "capital_openness",
+          "type": "float",
+          "unit": "source index units",
+          "description": "Capital-account openness."
+        }
+      ]
+    },
+    {
+      "filename": "us_macro.csv",
+      "description": "US interest rate and US real GDP levels used by Model 2B. Changes are derived later.",
+      "primary_key": ["year"],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "year",
+          "type": "integer",
+          "unit": "calendar year",
+          "description": "Year of the US series."
+        },
+        {
+          "name": "us_interest_rate",
+          "type": "float",
+          "unit": "source units",
+          "description": "US interest rate level."
+        },
+        {
+          "name": "us_real_gdp",
+          "type": "float",
+          "unit": "source units",
+          "description": "US real GDP level."
+        }
+      ]
+    }
+  ]
+}
