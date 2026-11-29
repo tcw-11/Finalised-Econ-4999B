@@ -1,7 +1,7 @@
 """Model 2 on quarterly data: capital-flow volatility as the outcome.
 
 Same specification and estimator as output/run_model2.py, but the panel is the
-quarterly file cleaned/data_for_quarter_model.csv instead of the monthly
+quarterly file output/data_for_quarter_model.csv instead of the monthly
 country_month.csv. The outcome is capital_flow_volatility, which in this file is
 the mean of the three monthly three-month rolling standard deviations inside the
 quarter, in billions of US dollars.
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_export_reer_2sls as est
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PANEL = os.path.join(ROOT, "cleaned", "data_for_quarter_model.csv")
+PANEL = os.path.join(ROOT, "output", "data_for_quarter_model.csv")
 RESULTS = os.path.join(ROOT, "output", "model2_quarterly_results.csv")
 REPORT = os.path.join(ROOT, "output", "model2_quarterly_results.html")
 
@@ -404,7 +404,7 @@ ul {{ margin: .5em 0; }} li {{ margin: .35em 0; }}
 
 <div class="note">
 <p>Outcome: <code>capital_flow_volatility</code> from
-<code>cleaned/data_for_quarter_model.csv</code> &mdash; the mean of the three
+<code>output/data_for_quarter_model.csv</code> &mdash; the mean of the three
 monthly three-month rolling standard deviations inside the quarter, in billions of
 US dollars, entering in levels.</p>
 <p>Sample: rows where <code>group</code> is <code>Emerging</code>. One regression per

@@ -80,14 +80,15 @@ variables = pd.DataFrame(variable_rows)
 display(Markdown(variables.to_markdown(index=False)))
 ```
 
-## Summaries from cleaned files
+## Summaries from the data layers
 
 ```{python}
 #| label: summaries
 
 sections = []
 for table in tables:
-    path = ROOT / "cleaned" / table["filename"]
+    path = ROOT / table.get("path", f"cleaned/{table['filename']}")
+    layer = table.get("layer", "primitive")
     if not path.is_file():
         sections.append(f"### {table['filename']}\n\nFile not built yet.")
         continue
@@ -95,7 +96,7 @@ for table in tables:
     summary = frame.describe(include="all").transpose().reset_index(names="variable")
     sections.append(
         f"### {table['filename']}\n\n"
-        f"{len(frame):,} rows.\n\n"
+        f"Layer: `{layer}` at `{table.get('path', path)}`. {len(frame):,} rows.\n\n"
         f"{summary.to_markdown(index=False)}"
     )
 display(Markdown("\n\n".join(sections)))

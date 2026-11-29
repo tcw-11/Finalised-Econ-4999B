@@ -97,11 +97,47 @@ def test_present_cleaned_tables_match_the_codebook() -> None:
 
     import helpers
 
+    checked = 0
     for table in load_codebook():
-        path = helpers.clean_path(filename=table["filename"])
+        path = helpers.ROOT / table.get("path", f"cleaned/{table['filename']}")
         if not path.is_file():
             continue
+        checked += 1
         actual = set(pd.read_csv(filepath_or_buffer=path, nrows=0).columns)
         declared = {column["name"] for column in table["columns"]}
         assert actual == declared, f"{table['filename']}: {actual ^ declared}"
         assert len(pd.read_csv(filepath_or_buffer=path, nrows=1)) == 1
+    assert checked > 0
+
+
+def test_derived_tables_are_not_declared_as_primitives() -> None:
+    """cleaned/ stores primitive facts only; derived series belong in output/."""
+    for table in load_codebook():
+        path = table.get("path")
+        assert path, f"{table['filename']} has no path"
+        if table.get("layer") == "derived":
+            assert path.startswith("output/"), path
+        else:
+            assert path.startswith("cleaned/"), path
+
+
+def test_cleaning_steps_declare_a_source_for_every_rebuild() -> None:
+    """Every rebuilt table must be either a step or an explicitly unresolved table."""
+    import importlib.util
+
+    import helpers
+
+    path = helpers.ROOT / "scripts" / "pipeline" / "steps.py"
+    spec = importlib.util.spec_from_file_location("steps_under_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    covered = set(module.STEPS) | set(module.UNRESOLVED)
+    declared = {
+        table["filename"]
+        for table in load_codebook()
+        if table.get("layer") == "primitive" and table["filename"].endswith(".csv")
+    }
+    # Every primitive CSV must be accounted for: rebuilt, or knowingly not rebuilt.
+    assert not declared - covered, f"no decision recorded for {declared - covered}"
+    assert not covered - declared - {"wgi.csv"}, f"step for undeclared table {covered - declared}"
