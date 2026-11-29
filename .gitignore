@@ -27,6 +27,10 @@ econ4999b_literature_review/
 
 # Regenerated estimates and figures. build.sh recreates them.
 output/*
+# The deck embeds these figures and no script here regenerates them, so they
+# are tracked; an empty or missing one renders as a blank slide.
+!output/figures/
+!output/figures/*.png
 !output/estimate/
 output/estimate/*
 !output/estimate/.gitkeep
