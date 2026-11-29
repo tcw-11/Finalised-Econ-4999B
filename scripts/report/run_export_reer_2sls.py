@@ -172,9 +172,10 @@ def read_reer():
     return out
 
 
-def read_monthly_country(file_name, value_col):
+def read_monthly_country(file_name, value_col, layer=None):
     out = defaultdict(dict)
-    with open(os.path.join(CLEANED, file_name), encoding="utf-8-sig", newline="") as handle:
+    base = CLEANED if layer is None else os.path.join(ROOT, layer)
+    with open(os.path.join(base, file_name), encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             value = (row.get(value_col) or "").strip()
             if value:
