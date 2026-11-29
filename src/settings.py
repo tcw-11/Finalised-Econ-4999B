@@ -30,8 +30,11 @@ def missing_raw_sources() -> list[dict]:
     for source in load_sources():
         if not source["required"]:
             continue
-        path = helpers.raw_path(filename=source["expected_filename"])
-        if not path.is_file():
+        filename = source["expected_filename"]
+        if filename is None:
+            continue
+        path = helpers.raw_path(filename=filename)
+        if not path.exists():
             missing.append(source)
     return missing
 

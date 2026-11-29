@@ -16,7 +16,7 @@ import numpy as np
 import run_export_reer_2sls as est
 
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUTPUT = os.path.join(ROOT, "output")
 CLEANED = os.path.join(ROOT, "cleaned")
 

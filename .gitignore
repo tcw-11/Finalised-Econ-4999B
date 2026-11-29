@@ -22,6 +22,9 @@ cleaned/*
 !cleaned/README.md
 !cleaned/.gitkeep
 
+# Replication inputs copied from the analysis repository.
+econ4999b_literature_review/
+
 # Regenerated estimates and figures. build.sh recreates them.
 output/*
 !output/estimate/

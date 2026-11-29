@@ -34,7 +34,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_export_reer_2sls as est
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PANEL = os.path.join(ROOT, "cleaned", "data_for_quarter_model.csv")
 RESULTS = os.path.join(ROOT, "output", "model2_quarterly_results.csv")
 REPORT = os.path.join(ROOT, "output", "model2_quarterly_results.html")
