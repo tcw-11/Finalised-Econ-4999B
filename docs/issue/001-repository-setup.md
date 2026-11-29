@@ -1,6 +1,6 @@
 # 001 — Repository setup
 
-Status: scaffold is in the working tree. No GitHub issue is open, because this repository has no remote yet.
+Status: scaffold is committed and pushed to `tcw-11/Finalised-Econ-4999B`. The `protect-main` ruleset blocks deletion and force pushes on `main`.
 
 ## Problem
 
@@ -24,10 +24,16 @@ The group needs a private research repository before estimation. The proposal fi
 ## Not done
 
 - Group names and GitHub usernames.
-- Remote repository, `main` ruleset, and the first issue-branch-PR loop.
+- The first issue-branch-PR loop. This note is the source for issue 001.
 - The decisions in `config/analysis.json` whose value is still null. Timing is already set to the year \(t-1\) lag.
 - Downloads, cleaning code, estimation, and figures.
-- Quarto render on this machine. Quarto was not installed when the scaffold was created.
+
+## Verified on this machine
+
+- `uv sync --locked` resolves the 125-package locked environment.
+- `uv run --extra dev pytest` passes the 6 contract tests.
+- `bash build.sh html` and `bash build.sh pdf` both create the paper and the codebook.
+- The PDF engine is `xelatex`, because `paper.qmd` contains the Unicode minus U+2212 and `pdflatex` rejects it.
 
 ## Next session
 
